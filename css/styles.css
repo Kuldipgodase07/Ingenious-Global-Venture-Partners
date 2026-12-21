@@ -119,6 +119,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Sky-Blue to Electric-Blue Gradient Text for Dark Background Sections Only */
+.hero-section .text-gradient,
 .igvp-home-hero .text-gradient,
 .igvp-subpage-hero .text-gradient,
 .igvp-section-dark .text-gradient,
@@ -4976,6 +4977,7 @@ body.careers-page {
 }
 
 /* Sky-Blue Gradient Accents inside Dark Sections */
+.hero-section .badge-tag,
 .igvp-home-hero .badge-tag,
 .igvp-subpage-hero .badge-tag,
 .igvp-section-dark .badge-tag,
@@ -4985,6 +4987,7 @@ body.careers-page {
   color: #19AFFF;
 }
 
+.hero-section .badge-tag::before,
 .igvp-home-hero .badge-tag::before,
 .igvp-subpage-hero .badge-tag::before,
 .igvp-section-dark .badge-tag::before,
