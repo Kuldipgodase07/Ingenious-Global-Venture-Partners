@@ -589,27 +589,73 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* =====================================================
-   HOMEPAGE: HERO CAROUSEL (DARK)
+   HOMEPAGE: HERO 5-SLIDE CAROUSEL (IGVP DARK BLUE THEME)
    ===================================================== */
 .hero-section {
   position: relative;
-  min-height: 750px;
-  padding-top: 130px;
-  padding-bottom: 50px;
-  background: radial-gradient(circle at 75% 45%, rgba(0, 136, 255, 0.25) 0%, rgba(0, 118, 255, 0.12) 40%, #030608 75%);
+  min-height: 760px;
+  padding-top: 132px;
+  padding-bottom: 42px;
+  background-color: #03060A;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  border-bottom: 1px solid rgba(25, 175, 255, 0.16);
+}
+
+/* Full-Bleed Per-Slide Background Image Layer */
+.hero-bg-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.7s ease, transform 6.5s ease-out;
+}
+
+.hero-bg-layer.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 6, 10, 0.96) 0%, rgba(3, 6, 10, 0.86) 36%, rgba(3, 6, 10, 0.38) 64%, rgba(3, 6, 10, 0.12) 100%),
+    linear-gradient(180deg, rgba(3, 6, 10, 0.45) 0%, transparent 25%, transparent 72%, rgba(3, 6, 10, 0.92) 100%);
+}
+
+/* Subtle Gray Isometric Pattern across Slider Background */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='180' viewBox='0 0 104 180'%3E%3Cg stroke='%2394A3B8' stroke-opacity='0.09' stroke-width='1' fill='none'%3E%3Cpath d='M0 0 V180 M52 0 V180 M104 0 V180'/%3E%3Cpath d='M0 30 L52 0 L104 30 M0 90 L52 60 L104 90 M0 90 L52 120 L104 90 M0 150 L52 180 L104 150'/%3E%3Cpath d='M52 0 L0 90 L52 180 M52 0 L104 90 L52 180 M0 30 L52 120 L104 30' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 104px 180px;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero-slider-container {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 56px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -618,7 +664,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-slides-wrapper {
   position: relative;
-  min-height: 380px;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
 }
 
 .hero-slide {
@@ -626,12 +674,14 @@ h1, h2, h3, h4, h5, h6 {
   inset: 0;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 860px;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
 }
 
 .hero-slide.active {
@@ -641,26 +691,152 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(0);
 }
 
+/* Per-slide dynamic diagonal blue background glow */
+.hero-slide-bg-glow {
+  position: fixed;
+  display: none;
+}
+
+.hero-slide::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  right: -140px;
+  bottom: -140px;
+  left: 25%;
+  background:
+    linear-gradient(125deg, transparent 22%, rgba(23, 105, 255, 0.22) 48%, rgba(22, 217, 242, 0.14) 68%, rgba(23, 61, 219, 0.34) 100%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(28px);
+}
+
+.hero-slide[data-slide="1"]::before {
+  background: linear-gradient(125deg, transparent 20%, rgba(22, 217, 242, 0.18) 45%, rgba(23, 105, 255, 0.28) 72%, rgba(23, 61, 219, 0.38) 100%);
+}
+
+.hero-slide[data-slide="2"]::before {
+  background: linear-gradient(135deg, transparent 20%, rgba(23, 105, 255, 0.26) 50%, rgba(25, 175, 255, 0.18) 80%, rgba(23, 61, 219, 0.32) 100%);
+}
+
+.hero-slide[data-slide="3"]::before {
+  background: linear-gradient(120deg, transparent 25%, rgba(25, 175, 255, 0.22) 55%, rgba(22, 217, 242, 0.16) 80%, rgba(23, 105, 255, 0.34) 100%);
+}
+
+.hero-slide[data-slide="4"]::before {
+  background: linear-gradient(130deg, transparent 20%, rgba(23, 61, 219, 0.32) 50%, rgba(23, 105, 255, 0.26) 75%, rgba(22, 217, 242, 0.20) 100%);
+}
+
+.hero-slide-content {
+  position: relative;
+  z-index: 2;
+}
+
 .hero-slide h1 {
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: -1px;
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   line-height: 1.15;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  color: #FFFFFF;
+}
+
+.hero-slide h1 strong,
+.hero-slide h1 .text-gradient {
+  font-weight: 700;
 }
 
 .hero-slide p.hero-slide-desc {
-  font-size: 18px;
+  font-size: 17px;
+  font-weight: 300;
   line-height: 1.7;
   color: #CBD5E1;
-  max-width: 780px;
-  margin-bottom: 36px;
+  max-width: 680px;
+  margin-bottom: 32px;
 }
 
 .hero-slide-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+}
+
+/* Right-side Visual Showcase inside each Hero Slide */
+.hero-slide-visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-visual-panel {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(160deg, rgba(14, 22, 38, 0.88) 0%, rgba(6, 11, 20, 0.94) 100%);
+  border: 1px solid rgba(25, 175, 255, 0.26);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(23, 105, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.hero-visual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: #19AFFF;
+}
+
+.hero-visual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-visual-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  color: #E2E8F0;
+}
+
+.hero-visual-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(23, 105, 255, 0.18);
+  color: #6EA1FF;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .hero-slide {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hero-slide-visual {
+    display: none;
+  }
+  .hero-slider-container {
+    padding: 0 24px;
+  }
 }
 
 .hero-nav-arrow {
@@ -700,13 +876,13 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 1200px;
-  margin: 40px auto 0 auto;
+  max-width: 1380px;
+  padding: 20px 56px 0;
+  margin: 32px auto 0 auto;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
-  padding-top: 20px;
 }
 
 .hero-tab-item {
@@ -749,7 +925,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-tab-item.active .hero-tab-progress {
-  animation: heroTabFill 6s linear forwards;
+  animation: heroTabFill 5s linear forwards;
 }
 
 @keyframes heroTabFill {

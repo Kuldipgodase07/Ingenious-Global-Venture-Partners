@@ -85,131 +85,155 @@
   </div>
 
   <!-- =====================================================
-       2. CENTERED FLAGSHIP HERO SECTION (DARK THEME + ANIMATED PATTERN)
+       2. HERO SECTION & 5-SLIDE CAROUSEL (IGVP DARK THEME)
        ===================================================== -->
-  <section class="igvp-home-hero" id="home">
-    <!-- Animated Background Layers: Gray Isometric Cube & Star Lattice -->
-    <div class="hero-pattern-grid" aria-hidden="true">
-      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="igvpIsoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.48" />
-            <stop offset="50%" stop-color="#64748B" stop-opacity="0.34" />
-            <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.44" />
-          </linearGradient>
-          <pattern id="igvpIsoPattern" width="104" height="180" patternUnits="userSpaceOnUse">
-            <!-- Vertical structural lines -->
-            <path d="M0 0 V180 M52 0 V180 M104 0 V180" stroke="url(#igvpIsoStroke)" stroke-width="1" fill="none" />
-            <!-- Isometric 30-deg cube edges -->
-            <path d="M0 30 L52 0 L104 30 M0 90 L52 60 L104 90 M0 90 L52 120 L104 90 M0 150 L52 180 L104 150" stroke="url(#igvpIsoStroke)" stroke-width="1" fill="none" />
-            <!-- Isometric 60-deg star-hub diagonals -->
-            <path d="M52 0 L0 90 L52 180 M52 0 L104 90 L52 180 M0 30 L52 120 L104 30" stroke="url(#igvpIsoStroke)" stroke-width="0.9" fill="none" />
-            <!-- Subtle vertex nodes at star hubs -->
-            <circle cx="52" cy="0" r="1.6" fill="#64748B" fill-opacity="0.45" />
-            <circle cx="52" cy="180" r="1.6" fill="#64748B" fill-opacity="0.45" />
-            <circle cx="0" cy="90" r="1.6" fill="#64748B" fill-opacity="0.45" />
-            <circle cx="104" cy="90" r="1.6" fill="#64748B" fill-opacity="0.45" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#igvpIsoPattern)" />
-      </svg>
+  <section class="hero-section" id="home">
+    <!-- Full-Bleed Per-Slide Background Images -->
+    <div class="hero-bg-stack" aria-hidden="true">
+      <div class="hero-bg-layer active" data-slide="0" style="background-image: url('assets/images/hero-slide-1-ecosystem.jpg');"></div>
+      <div class="hero-bg-layer" data-slide="1" style="background-image: url('assets/images/hero-slide-2-pods.jpg');"></div>
+      <div class="hero-bg-layer" data-slide="2" style="background-image: url('assets/images/hero-slide-3-studio.jpg');"></div>
+      <div class="hero-bg-layer" data-slide="3" style="background-image: url('assets/images/hero-slide-4-institute.jpg');"></div>
+      <div class="hero-bg-layer" data-slide="4" style="background-image: url('assets/images/hero-slide-5-global.jpg');"></div>
     </div>
-    <div class="hero-mouse-glow" id="heroMouseGlow" aria-hidden="true"></div>
 
-    <div class="container">
-      <span class="badge-tag">IGVP Ecosystem Hub &bull; Boston &bull; Sweden &bull; India</span>
-      <h1 class="igvp-hero-headline">
-        Institutional-Grade R&amp;D, Regulatory, and Deal Execution <br class="hero-br-desktop" /><span class="text-gradient">based on program and business needs.</span>
-      </h1>
-      <p class="igvp-hero-subheadline">
-        Ingenious Global Venture Partners (IGVP) through advisory consulting de-risks, builds, and scales breakthrough biotech, medtech, diagnostics, <br class="hero-br-desktop" />and digital health ventures through an integrated Venture Studio, Milestone-Driven Advisory Pods, and the IGVP Institute eco-system.
-      </p>
-      <div class="igvp-cta-row">
-        <a href="mailto:studio@igventurepartners.com" class="btn-primary">Partner With Us &rarr;</a>
-        <a href="advisory.html" class="btn-outline-light">Explore Milestone Pods</a>
+    <!-- Arrow Controls -->
+    <button class="hero-nav-arrow prev-arrow" id="heroPrevBtn" aria-label="Previous Slide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button class="hero-nav-arrow next-arrow" id="heroNextBtn" aria-label="Next Slide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="hero-slider-container">
+      <div class="hero-slides-wrapper" id="heroSlidesWrapper">
+
+        <!-- Slide 1: IGVP Ecosystem Hub -->
+        <div class="hero-slide active" data-slide="0">
+          <div class="hero-slide-content">
+            <span class="badge-tag">IGVP Ecosystem Hub &bull; Boston &bull; Sweden &bull; India</span>
+            <h1>
+              Institutional-Grade R&amp;D, Regulatory, and Deal Execution <br class="hero-br-desktop" /><span class="text-gradient">based on program and business needs.</span>
+            </h1>
+            <p class="hero-slide-desc">
+              Ingenious Global Venture Partners (IGVP) through advisory consulting de-risks, builds, and scales breakthrough biotech, medtech, diagnostics, and digital health ventures through an integrated Venture Studio, Milestone-Driven Advisory Pods, and the IGVP Institute eco-system.
+            </p>
+            <div class="hero-slide-actions">
+              <a href="mailto:studio@igventurepartners.com" class="btn-primary">Partner With Us &rarr;</a>
+              <a href="advisory.html" class="btn-outline-light">Explore Milestone Pods</a>
+            </div>
+          </div>
+          <div class="hero-slide-visual" aria-hidden="true"></div>
+        </div>
+
+        <!-- Slide 2: Advisory Consulting (Milestone Pods) -->
+        <div class="hero-slide" data-slide="1">
+          <div class="hero-slide-content">
+            <span class="badge-tag">IGVP Advisory Consulting</span>
+            <h1>
+              Stop Hiring Isolated Consultants. <br class="hero-br-desktop" /><span class="text-gradient">Deploy a Milestone Pod.</span>
+            </h1>
+            <p class="hero-slide-desc">
+              Early-stage biotech, medtech, and diagnostics startups don't fail from a lack of advice—they fail from disconnected execution. We pair vetted life sciences operators into synchronized pods built to hit your next valuation inflection point.
+            </p>
+            <div class="hero-slide-actions">
+              <a href="advisory.html" class="btn-primary">Scope Your Milestone Pod &rarr;</a>
+              <a href="https://app.google" target="_blank" rel="noopener noreferrer" class="btn-outline-light">Let's Talk</a>
+            </div>
+          </div>
+          <div class="hero-slide-visual" aria-hidden="true"></div>
+        </div>
+
+        <!-- Slide 3: IGVP Venture Studio -->
+        <div class="hero-slide" data-slide="2">
+          <div class="hero-slide-content">
+            <span class="badge-tag">IGVP Venture Studio &amp; Portfolio</span>
+            <h1>
+              Your Co-Founder for <br class="hero-br-desktop" /><span class="text-gradient">Capital-Efficient Innovation.</span>
+            </h1>
+            <p class="hero-slide-desc">
+              We partner with surgeons, scientists, university researchers, entrepreneurs and early-mid stage start-up teams to turn breakthrough science into exit-ready companies—without burning 18 months of runway on an unproven thesis.
+            </p>
+            <div class="hero-slide-actions">
+              <a href="venture-studio.html" class="btn-primary">Explore Venture Studio &rarr;</a>
+              <a href="mailto:studio@igventurepartners.com" class="btn-outline-light">Submit Your Pitch</a>
+            </div>
+          </div>
+          <div class="hero-slide-visual" aria-hidden="true"></div>
+        </div>
+
+        <!-- Slide 4: IGVP Institute -->
+        <div class="hero-slide" data-slide="3">
+          <div class="hero-slide-content">
+            <span class="badge-tag">IGVP Institute</span>
+            <h1>
+              Where Healthcare &amp; STEM Talent <br class="hero-br-desktop" /><span class="text-gradient">Learns to Build &amp; Invest.</span>
+            </h1>
+            <p class="hero-slide-desc">
+              The IGVP Institute translates decades of real-world drug approval, device commercialization, and venture studio experience into structured courses, executive playbooks, and global founder-investor summits.
+            </p>
+            <div class="hero-slide-actions">
+              <a href="institute.html" class="btn-primary">Explore IGVP Institute &rarr;</a>
+              <a href="institute.html#programs" class="btn-outline-light">Programs &amp; Events</a>
+            </div>
+          </div>
+          <div class="hero-slide-visual" aria-hidden="true"></div>
+        </div>
+
+        <!-- Slide 5: Tri-Continental Footprint & Operator Bench -->
+        <div class="hero-slide" data-slide="4">
+          <div class="hero-slide-content">
+            <span class="badge-tag">Tri-Continental Execution &bull; Operator Bench</span>
+            <h1>
+              Boston &bull; Sweden &bull; India <br class="hero-br-desktop" /><span class="text-gradient">Focus 100% on Execution.</span>
+            </h1>
+            <p class="hero-slide-desc">
+              US market traction alongside cost-efficient R&amp;D, rapid prototyping, and clinical execution. Join an elite bench of life sciences executives advising 1–2 non-competing startups inside structured Milestone Pods.
+            </p>
+            <div class="hero-slide-actions">
+              <a href="join-bench.html" class="btn-primary">Join Our Operator Bench &rarr;</a>
+              <a href="#conferences" class="btn-outline-light">2027 Conferences</a>
+            </div>
+          </div>
+          <div class="hero-slide-visual" aria-hidden="true"></div>
+        </div>
+
       </div>
+    </div>
 
-      <!-- Interactive Ecosystem Quick-Bar -->
-      <div class="hero-ecosystem-bar">
-        <a href="advisory.html" class="hero-eco-pill">
-          <div class="hero-eco-top">
-            <div class="hero-eco-badge-wrap">
-              <div class="hero-eco-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="3"></circle>
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-              </div>
-              <span class="hero-eco-label">Pillar 01 &bull; Execution</span>
-            </div>
-            <span class="hero-eco-arrow">&rarr;</span>
-          </div>
-          <div class="hero-eco-title">Milestone Pods</div>
-          <p class="hero-eco-sub">Pre-IND, Phase 1/2, Quality/Compliance &amp; Series A Readiness pods.</p>
-        </a>
-
-        <a href="venture-studio.html" class="hero-eco-pill">
-          <div class="hero-eco-top">
-            <div class="hero-eco-badge-wrap">
-              <div class="hero-eco-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                  <path d="M2 17l10 5 10-5"></path>
-                  <path d="M2 12l10 5 10-5"></path>
-                </svg>
-              </div>
-              <span class="hero-eco-label">Pillar 02 &bull; Co-Building</span>
-            </div>
-            <span class="hero-eco-arrow">&rarr;</span>
-          </div>
-          <div class="hero-eco-title">Venture Studio</div>
-          <p class="hero-eco-sub">Stage-gated incubation &amp; exit-backward company architecture.</p>
-        </a>
-
-        <a href="institute.html" class="hero-eco-pill">
-          <div class="hero-eco-top">
-            <div class="hero-eco-badge-wrap">
-              <div class="hero-eco-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
-              <span class="hero-eco-label">Pillar 03 &bull; Academy</span>
-            </div>
-            <span class="hero-eco-arrow">&rarr;</span>
-          </div>
-          <div class="hero-eco-title">IGVP Institute</div>
-          <p class="hero-eco-sub">STEM venture frameworks, executive playbooks &amp; global summits.</p>
-        </a>
+    <!-- Bottom 5-Tab Progress Bar -->
+    <div class="hero-tabs-nav">
+      <div class="hero-tab-item active" data-tab="0">
+        <div class="hero-tab-progress"></div>
+        <span class="hero-tab-num">01 / 05</span>
+        <span class="hero-tab-title">IGVP Ecosystem Hub</span>
+      </div>
+      <div class="hero-tab-item" data-tab="1">
+        <div class="hero-tab-progress"></div>
+        <span class="hero-tab-num">02 / 05</span>
+        <span class="hero-tab-title">Milestone Advisory Pods</span>
+      </div>
+      <div class="hero-tab-item" data-tab="2">
+        <div class="hero-tab-progress"></div>
+        <span class="hero-tab-num">03 / 05</span>
+        <span class="hero-tab-title">IGVP Venture Studio</span>
+      </div>
+      <div class="hero-tab-item" data-tab="3">
+        <div class="hero-tab-progress"></div>
+        <span class="hero-tab-num">04 / 05</span>
+        <span class="hero-tab-title">IGVP Institute</span>
+      </div>
+      <div class="hero-tab-item" data-tab="4">
+        <div class="hero-tab-progress"></div>
+        <span class="hero-tab-num">05 / 05</span>
+        <span class="hero-tab-title">Operator Bench &amp; Global</span>
       </div>
     </div>
   </section>
-
-  <script>
-    (function() {
-      const hero = document.getElementById('home');
-      const glow = document.getElementById('heroMouseGlow');
-      if (hero && glow) {
-        hero.addEventListener('mousemove', (e) => {
-          const rect = hero.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          glow.style.setProperty('--mouse-x', x + '%');
-          glow.style.setProperty('--mouse-y', y + '%');
-        });
-      }
-      document.querySelectorAll('.hero-eco-pill').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100;
-          const y = ((e.clientY - rect.top) / rect.height) * 100;
-          card.style.setProperty('--pill-x', x + '%');
-          card.style.setProperty('--pill-y', y + '%');
-        });
-      });
-    })();
-  </script>
 
   <!-- =====================================================
        3. THE CORE PROBLEM & THE IGVP ADVANTAGE (LIGHT THEME)

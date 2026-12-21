@@ -20,10 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
 let currentHeroSlide = 0;
 const totalHeroSlides = 5;
 let heroSlideTimer = null;
-const heroSlideDuration = 6000; // 6 seconds
+const heroSlideDuration = 5000; // 5 seconds per slide
 
 function initHeroSlider() {
   const slides = document.querySelectorAll('.hero-slide');
+  const bgLayers = document.querySelectorAll('.hero-bg-layer');
   const tabs = document.querySelectorAll('.hero-tab-item');
   const prevBtn = document.getElementById('heroPrevBtn');
   const nextBtn = document.getElementById('heroNextBtn');
@@ -33,11 +34,15 @@ function initHeroSlider() {
 
   function goToHeroSlide(index) {
     slides.forEach((slide) => slide.classList.remove('active'));
+    bgLayers.forEach((bg) => bg.classList.remove('active'));
     tabs.forEach((tab) => tab.classList.remove('active'));
 
     currentHeroSlide = (index + totalHeroSlides) % totalHeroSlides;
 
     slides[currentHeroSlide].classList.add('active');
+    if (bgLayers[currentHeroSlide]) {
+      bgLayers[currentHeroSlide].classList.add('active');
+    }
     tabs[currentHeroSlide].classList.add('active');
 
     // Reset progress animation on active tab
@@ -78,10 +83,11 @@ function initHeroSlider() {
     });
   }
 
-  // Pause on hover
-  if (heroContainer) {
-    heroContainer.addEventListener('mouseenter', () => clearInterval(heroSlideTimer));
-    heroContainer.addEventListener('mouseleave', () => startHeroTimer());
+  // Keep automatic cycling active; only reset timer on manual click
+  const tabsBar = document.querySelector('.hero-tabs-nav');
+  if (tabsBar) {
+    tabsBar.addEventListener('mouseenter', () => clearInterval(heroSlideTimer));
+    tabsBar.addEventListener('mouseleave', () => startHeroTimer());
   }
 
   // Initialize first slide timer
